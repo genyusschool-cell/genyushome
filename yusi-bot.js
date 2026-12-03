@@ -11,7 +11,6 @@
     semi: 'programas/sem-insti', contacto: 'contacto', nosotros: 'nosotros', programas: 'programas'
   };
   function page(k) { return BASE + PAGES[k]; }
-  function T(n, p) { try { if (window.gtrack) window.gtrack(n, p || {}); } catch (e) {} }
   var WA = 'https://wa.me/34649347471?text=' + encodeURIComponent('Hola Genyus, os escribo desde la web.');
   var IG = 'https://www.instagram.com/genyusschool/';
   var LI = 'https://www.linkedin.com/company/genyusschool/';
@@ -48,13 +47,13 @@
     { id: 'dossier', aud: 'doc', q: '¿Tenéis un dossier informativo?', k: ['dossier', 'pdf', 'informacion', 'descargar', 'presupuesto', 'precio', 'coste'],
       a: 'Sí. Puedes descargar el dossier desde las páginas de Genyus Go y de la Semana del Emprendimiento. Para un presupuesto adaptado a tu centro, escríbenos.', link: ['Ver programas', 'programas'] },
     { id: 'semi', aud: 'ins', q: '¿Qué es la SEM para ayuntamientos?', k: ['ayuntamiento', 'municipio', 'municipal', 'institucion', 'territorio'],
-      a: 'Es la Semana del Emprendimiento y habilidades sociales junior para los centros educativos de tu municipio. Ya la han hecho más de 20 ayuntamientos, con más de 13.000 estudiantes en más de 100 centros.', link: ['Ver SEM Instituciones', 'semi'] },
+      a: 'Es la Semana del Emprendimiento y habilidades sociales junior para los centros educativos de tu municipio. Ya la han hecho más de 20 ayuntamientos, con más de 30.000 estudiantes en más de 400 centros.', link: ['Ver SEM Instituciones', 'semi'] },
     { id: 'coord', aud: 'ins', q: '¿Cómo se coordina con los centros?', k: ['coordina', 'coordinacion', 'gestion', 'organiza', 'comunicacion'],
       a: 'Genyus se encarga de la comunicación con los centros, de la gestión de materiales y del acompañamiento continuo. El programa sigue tres fases: información al profesorado, recursos educativos digitales y Hackathon.' },
     { id: 'aprenden', aud: 'ins', q: '¿Qué trabaja el alumnado?', k: ['aprende', 'aprenden', 'trabaja', 'habilidades', 'contenidos', 'actividades'],
       a: 'Educación financiera, hablar en público, gestión de emociones, trabajo en equipo, liderazgo, marketing y ventas, diseño de prototipos, simulación de mercado y diseño de logo, eslogan y nombre, entre otras.' },
     { id: 'quien', aud: 'all', q: '¿Quiénes sois?', k: ['quienes', 'sois', 'empresa', 'equipo', 'genyus', 'premio'],
-      a: 'Genyus nace en 2019 y es un modelo pedagógico para integrar la competencia emprendedora en el sistema educativo. Hemos trabajado con más de 350 centros y 20.000 estudiantes, y recibimos el Premio al Mejor Proyecto de Educación de España 2025.', link: ['Conocer al equipo', 'nosotros'] },
+      a: 'Genyus nace en 2019 y es un modelo pedagógico para integrar la competencia emprendedora en el sistema educativo. Hemos trabajado con más de 400 centros y 30.000 estudiantes, y recibimos el Premio al Mejor Proyecto de Educación de España 2025.', link: ['Conocer al equipo', 'nosotros'] },
     { id: 'contacto', aud: 'all', q: '¿Cómo puedo hablar con vosotros?', k: ['contacto', 'contactar', 'hablar', 'llamar', 'telefono', 'email', 'correo', 'whatsapp', 'persona'],
       a: 'Escríbenos por WhatsApp o déjanos tus datos en el formulario y te contactamos en menos de 24 horas.', cta: true }
   ];
@@ -140,8 +139,7 @@ input:focus{border-color:#1AACFF;box-shadow:0 0 0 4px rgba(26,172,255,.16)}\
     var input = root.querySelector('input'), launch = root.querySelector('.launch');
     var st = { open: false, started: false, aud: null, asked: [], count: 0, ctaShown: false };
 
-    function setOpen(v, how) {
-      if (v !== st.open) T(v ? 'chatbot_open' : 'chatbot_close', { trigger: how || 'click', questions_asked: st.count });
+    function setOpen(v) {
       st.open = v;
       wrap.classList.toggle('open', v);
       launch.setAttribute('aria-label', v ? 'Cerrar chat con Yusi' : 'Abrir chat con Yusi');
@@ -187,13 +185,10 @@ input:focus{border-color:#1AACFF;box-shadow:0 0 0 4px rgba(26,172,255,.16)}\
     }
     function pickAud(a) {
       st.aud = a.id; me(a.label);
-      T('chatbot_profile', { profile: a.id, profile_label: a.label });
-      if (window.GenyusTrack) window.GenyusTrack.setProfile(a.id);
       say('Estas son las dudas más habituales. Elige una o escríbeme tu pregunta.');
       faqChips();
     }
-    function answer(f, typed) {
-      T('chatbot_question', { question_id: f.id, question: String(f.q || '').slice(0, 100), source: typed ? 'escrita' : 'boton', profile: st.aud || '' });
+    function answer(f) {
       if (st.asked.indexOf(f.id) < 0) st.asked.push(f.id);
       st.count++;
       var html = f.a;
@@ -218,10 +213,8 @@ input:focus{border-color:#1AACFF;box-shadow:0 0 0 4px rgba(26,172,255,.16)}\
         if (st.aud && (f.aud === st.aud)) s += 0.5 * (s > 0);
         if (s > score) { score = s; best = f; }
       });
-      var asked = window.GenyusTrack ? window.GenyusTrack.scrub(t) : '';
-      if (best) { T('chatbot_typed', { matched: 'si', question_id: best.id, text: asked }); answer(best, true); }
+      if (best) answer(best);
       else {
-        T('chatbot_no_answer', { text: asked, profile: st.aud || '' });
         st.count++; st.ctaShown = true;
         say('No tengo esa respuesta, pero el equipo de Genyus sí. Escríbenos por WhatsApp o déjanos tus datos y te contactamos en menos de 24 horas.' + ctaHtml());
       }
@@ -236,7 +229,7 @@ input:focus{border-color:#1AACFF;box-shadow:0 0 0 4px rgba(26,172,255,.16)}\
         last = now;
         if (gestures >= 2) {
           document.removeEventListener('scroll', onScroll, true);
-          if (!st.open) setOpen(true, 'auto_scroll');
+          if (!st.open) setOpen(true);
         }
       };
       document.addEventListener('scroll', onScroll, { capture: true, passive: true });

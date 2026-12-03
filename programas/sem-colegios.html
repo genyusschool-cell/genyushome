@@ -211,11 +211,12 @@ input,textarea,select{font-family:var(--font-body)}
 <section data-screen-label="CTA Dossier" style="max-width:1200px;margin:0 auto;padding:40px 24px 80px">
   <div style="border-radius:24px;background:var(--grad-school);color:#fff;padding:clamp(40px,6vw,72px) clamp(28px,5vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:28px">
     <h2 style="margin:0;font-family:var(--font-poster);font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:0.98;text-transform:uppercase;display:flex;flex-direction:column;max-width:780px">
-      <span>El futuro del emprendimiento joven</span><span>comienza aquí</span>
+      <span>Competencias para la vida,</span><span>desde el aula.</span>
     </h2>
+    <p style="margin:0;max-width:680px;font-size:clamp(17px,1.6vw,20px);line-height:1.55;font-weight:500;text-wrap:pretty">Iniciativa, comunicación, trabajo en equipo y confianza: lo que tu alumnado vive en la SEM lo aplicará en su vida académica, personal y profesional.</p>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <a href="https://drive.google.com/file/d/1XsLrv_Qqlf2f0R0gIxAZPknhq9dZWHEn/view?usp=sharing" style="padding:14px 26px;border-radius:28px;font-size:15px;font-weight:700;background:#fff;color:var(--ink-900)" style-active="transform:scale(0.96)">Descarga el Dossier SEM COLEGIOS</a>
-      <a href="/contacto" style="padding:12.5px 24px;border-radius:28px;border:1.5px solid #fff;font-size:15px;font-weight:700;letter-spacing:0.04em;color:#fff" style-hover="background:rgba(255,255,255,0.14)" style-active="transform:scale(0.96)">VER CÓMO FUNCIONA</a>
+      <a href="/contacto" style="padding:12.5px 24px;border-radius:28px;border:1.5px solid #fff;font-size:15px;font-weight:700;color:#fff" style-hover="background:rgba(255,255,255,0.14)" style-active="transform:scale(0.96)">Quiero la SEM en mi centro</a>
     </div>
   </div>
 </section>
@@ -321,7 +322,7 @@ input,textarea,select{font-family:var(--font-body)}
 <section data-screen-label="Qué incluye" style="max-width:1200px;margin:0 auto;padding:80px 24px;border-top:1px solid var(--ink-200);display:flex;flex-wrap:wrap;gap:40px 64px">
   <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px">
     <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#A9520A">SEM Colegios</span>
-    <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-0.03em;text-wrap:balance">El futuro del emprendimiento joven comienza aquí</h2>
+    <h2 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-0.03em;text-wrap:balance">¿Qué incluye la SEM?</h2>
   </div>
   <div style="flex:1.6 1 480px;min-width:0;display:flex;flex-direction:column">
     <div style="display:flex;gap:16px;align-items:flex-start;padding:24px 0;border-top:1px solid var(--ink-200)">
@@ -480,9 +481,9 @@ class Component extends DCLogic {
         ['VrbpIoV8ll20jh4ltYXNsCOCVz4.png', 56], ['KzQgDFS2n4ZtosPdWoqs09jOms.png', 60], ['RSkTjK6yx6e319lB6UxNoRhgE4.png', 34]
       ].map(([id, h]) => ({ src: img(id), h: Math.round(h * 1.4) })),
       stats: [
-        { n: '+350', label: 'centros educativos', bg: wash('--gs-blue') },
+        { n: '+400', label: 'centros educativos', bg: wash('--gs-blue') },
         { n: '+20', label: 'instituciones públicas', bg: wash('--gs-pink') },
-        { n: '+25.000', label: 'estudiantes', bg: wash('--gs-orange') },
+        { n: '+30.000', label: 'estudiantes', bg: wash('--gs-orange') },
         { n: '4', label: 'premios nacionales', bg: 'color-mix(in oklch, var(--gs-yellow) 26%, white)' },
         { n: '+60', label: 'menciones en medios de comunicación.', bg: wash('--gs-rose') }
       ],

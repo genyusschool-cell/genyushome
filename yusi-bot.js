@@ -35,7 +35,7 @@
     { id: 'reserva', aud: 'fam', q: '¿Cómo reservo una plaza?', k: ['reservar', 'reserva', 'inscribir', 'inscripcion', 'apuntar', 'plaza', 'matricula', 'precio', 'cuesta', 'cuanto'],
       a: 'Completa la solicitud en la página de Academy + Lab y te confirmamos el grupo y el horario. Las plazas son limitadas por grupo y la solicitud es sin compromiso.', link: ['Ir al formulario de reserva', 'academy'] },
     { id: 'colegio', aud: 'fam', q: 'Quiero llevar Genyus al colegio de mi hijo/a', k: ['colegio de mi', 'mi colegio', 'llevar', 'centro de mi'],
-      a: 'Genyus trabaja con colegios a través de la plataforma Genyus Go y de la Semana del Emprendimiento. Si quieres proponerlo en tu centro, cuéntanos cuál es y contactamos con el equipo directivo.', link: ['Contactar', 'contacto'] },
+      a: 'Genyus trabaja con colegios a través del programa educativo Genyus Go y de la Semana del Emprendimiento. Si quieres proponerlo en tu centro, cuéntanos cuál es y contactamos con el equipo directivo.', link: ['Contactar', 'contacto'] },
     { id: 'go', aud: 'doc', q: '¿Qué es Genyus Go?', k: ['genyus go', 'go', 'plataforma', 'experiencias', 'aula'],
       a: 'Es el programa educativo para integrar la competencia emprendedora en el aula y desarrollar el resto de competencias clave de la LOMLOE. Incluye 15 experiencias por curso en 5.º y 6.º EP y 10 en cada curso de 1.º a 4.º ESO, con recursos digitales e imprimibles y evaluaciones automatizadas.', link: ['Ver Genyus Go', 'go'] },
     { id: 'semc', aud: 'doc', q: '¿Cómo funciona la Semana del Emprendimiento?', k: ['semana', 'sem', 'hackathon', 'fases', 'evento'],

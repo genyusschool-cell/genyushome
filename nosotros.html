@@ -306,6 +306,12 @@ input,textarea,select{font-family:var(--font-body)}
         <textarea name="comentario" rows="4" style="padding:14px 16px;font-size:16px;border:1.5px solid var(--ink-300);border-radius:16px;outline:none;resize:vertical;color:var(--ink-900)"></textarea>
       </label>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <x-import component-from-global-scope="GenyusSchoolDesignSystem_87b1a3.Checkbox" id="cb-privacy" checked="{{ privacy }}" sc-camel-on-change="{{ togglePrivacy }}" label="{{ privacyLabel }}" dc-props="{{ cbProps }}" hint-size="100%,48px"></x-import>
+        <sc-if value="{{ privacyErr }}" hint-placeholder-val="{{ false }}">
+          <span role="alert" style="font-size:13px;color:var(--state-danger);padding-left:32px">Debes aceptar la política de privacidad para enviar.</span>
+        </sc-if>
+      </div>
       <div data-ts ref="{{ tsRef }}" style="min-height:65px"></div>
       <sc-if value="{{ sendErr }}" hint-placeholder-val="{{ false }}">
         <div style="border-radius:16px;padding:14px 18px;background:color-mix(in oklch, var(--state-danger) 12%, white);font-size:15px;font-weight:600;color:var(--ink-900)">{{ sendErr }}</div>
@@ -356,7 +362,7 @@ input,textarea,select{font-family:var(--font-body)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;scrollReveal&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { pref: 'Correo', who: null, prod: null, sent: false };
+  state = { pref: 'Correo', who: null, prod: null, sent: false, privacy: false, privacyErr: false };
   rootRef = React.createRef();
   componentDidMount() {
     const root = this.rootRef.current;
@@ -425,15 +431,21 @@ class Component extends DCLogic {
       prodOpts: this.opts(['SEM Instituciones', 'SEM Colegio', 'Genyus Go Colegios', 'Genyus Academy/LAB'], 'prod'),
       sent: this.state.sent,
       sendErr: this.state.sendErr,
+      cbProps: { style: { alignItems: 'flex-start', lineHeight: 1.5 } },
+      privacy: this.state.privacy,
+      privacyErr: this.state.privacyErr,
+      togglePrivacy: () => this.setState(st => ({ privacy: !st.privacy, privacyErr: false })),
+      privacyLabel: React.createElement('span', null, 'He leído y acepto la ', React.createElement('a', { href: '/politicasgenyus#privacidad', target: '_blank', rel: 'noopener', style: { textDecoration: 'underline' }, onClick: e => e.stopPropagation() }, 'Política de Privacidad'), ' y el tratamiento de mis datos por Genyus Minds, S.L. para gestionar mi consulta y ponerse en contacto conmigo. *'),
       tsRef: this.tsRef || (this.tsRef = el => { const go = () => window.GenyusForms ? GenyusForms.widget(el) : setTimeout(go, 150); if (el) go(); }),
       submit: e => {
         e.preventDefault();
         if (this.state.sending) return;
+        if (!this.state.privacy) { this.setState({ privacyErr: true }); return; }
         const f = e.target, fd = new FormData(f), g = k => (fd.get(k) || '').toString().trim() || '—';
-        const data = { 'Nombre': g('nombre'), 'Email': g('email'), 'Teléfono': g('telefono') === '—' ? '—' : ((fd.get('prefijo') || '') + ' ' + g('telefono')).trim(), 'Prefiere': this.state.pref || '—', 'Perfil': this.state.who || '—', 'Producto': this.state.prod || '—', 'Comentario': g('comentario'), 'Página': location.pathname };
+        const data = { 'Nombre': g('nombre'), 'Email': g('email'), 'Teléfono': g('telefono') === '—' ? '—' : ((fd.get('prefijo') || '') + ' ' + g('telefono')).trim(), 'Prefiere': this.state.pref || '—', 'Perfil': this.state.who || '—', 'Producto': this.state.prod || '—', 'Comentario': g('comentario'), 'Página': location.pathname, 'Privacidad': 'Sí' };
         this.setState({ sending: true, sendErr: null });
         GenyusForms.send('contacto', data, f).then(r => {
-          if (r === 'ok') { f.reset(); this.setState({ sending: false, sent: true, pref: 'Correo', who: null, prod: null }); }
+          if (r === 'ok') { f.reset(); this.setState({ sending: false, sent: true, pref: 'Correo', who: null, prod: null, privacy: false }); }
           else this.setState({ sending: false, sendErr: GenyusForms.msg(r) });
           GenyusForms.reset(f);
         });

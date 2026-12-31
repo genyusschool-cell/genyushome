@@ -381,7 +381,12 @@ i[data-lucide] svg,svg[data-lucide]{width:100%;height:100%}
     <div id="reserva-form" style="position:relative;max-width:640px;margin:36px auto 0;padding:0 24px;scroll-margin-top:24px">
       <div style="position:relative;background:#fff;border:1px solid var(--border-subtle);border-radius:22px;box-shadow:var(--shadow-lg);padding:40px 36px;overflow:hidden">
         <div style="position:absolute;top:0;left:0;right:0;height:6px;background:var(--grad-school)"></div>
-        <form onSubmit="{{ submitReservar }}" style="text-align:left">
+        <sc-if value="{{ sentReservar }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:12px;text-align:left">
+                <div style="display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-radius:14px;background:rgba(22,179,100,.08);border:1px solid rgba(22,179,100,.32)"><i data-lucide="check-circle-2" style="width:22px;height:22px;color:var(--state-success);flex:none;margin-top:1px"></i><div><div style="font-weight:700;color:#0f7a44;font-size:16px;margin-bottom:4px">¡Inscripción recibida!</div><div style="font-size:14.5px;line-height:1.5;color:var(--ink-700);text-wrap:pretty">{{ sentMsg }}</div></div></div>
+                <div style="padding:18px 20px;border-radius:14px;background:color-mix(in oklch, var(--gs-pink) 8%, white);border:1px solid color-mix(in oklch, var(--gs-pink) 30%, white)"><div style="font-weight:700;font-size:15px;color:var(--ink-900);margin-bottom:4px">¿Inscribes también a un hermano o hermana?</div><div style="font-size:14.5px;line-height:1.5;color:var(--ink-700);text-wrap:pretty">El segundo inscrito tiene un 10% de descuento. Haz la nueva inscripción con un email diferente.</div><button type="button" onClick="{{ otraInscripcion }}" style="margin-top:12px;border:1.5px solid var(--gs-pink);border-radius:999px;background:#fff;color:var(--gs-pink);font-family:var(--font-body);font-weight:700;font-size:14px;padding:9px 18px;cursor:pointer">Hacer otra inscripción</button></div>
+              </div>
+            </sc-if>        <form onSubmit="{{ submitReservar }}" style="{{ formReservarStyle }}">
           <!-- Programa: dos botones -->
           <div style="margin-bottom:22px">
             <span style="display:block;font-weight:600;font-size:14px;color:var(--ink-800);margin-bottom:10px">Seleccione un programa para comprobar disponibilidad<span style="color: var(--gs-pink);">*</span></span>
@@ -482,8 +487,25 @@ i[data-lucide] svg,svg[data-lucide]{width:100%;height:100%}
               <div style="font-weight:700;font-size:15px;color:var(--color-primary-ink);margin-bottom:18px">2 · Datos del Padre, Madre o Tutor legal</div>
               <div style="display:flex;flex-direction:column;gap:18px">
                 <label style="display:block">
-                  <span style="display:block;font-weight:600;font-size:14px;color:var(--ink-800);margin-bottom:8px">Nombre y apellidos <span style="color:var(--gs-pink)">*</span></span>
+                  <span style="display:block;font-weight:600;font-size:14px;color:var(--ink-800);margin-bottom:8px">Nombre <span style="color:var(--gs-pink)">*</span></span>
                   <input type="text" required="required" style="width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:15px;color:var(--ink-800);padding:12px 14px;border:1.5px solid var(--border-default);border-radius:10px;background:#fff">
+                </label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+                  <label style="display:block">
+                    <span style="display:block;font-weight:600;font-size:14px;color:var(--ink-800);margin-bottom:8px">Primer apellido <span style="color:var(--gs-pink)">*</span></span>
+                    <input type="text" required="required" style="width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:15px;color:var(--ink-800);padding:12px 14px;border:1.5px solid var(--border-default);border-radius:10px;background:#fff">
+                  </label>
+                  <label style="display:block">
+                    <span style="display:block;font-weight:600;font-size:14px;color:var(--ink-800);margin-bottom:8px">Segundo apellido</span>
+                    <input type="text" style="width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:15px;color:var(--ink-800);padding:12px 14px;border:1.5px solid var(--border-default);border-radius:10px;background:#fff">
+                    <span style="display:block;margin-top:8px;font-style:italic;font-size:13px;color:var(--ink-500)">Déjalo vacío solo si no tienes</span>
+                  </label>
+                </div>
+                <label style="display:block">
+                  <span style="display:block;font-weight:600;font-size:14px;color:var(--ink-800);margin-bottom:8px">DNI / NIE del padre, madre o tutor/a (para la factura) <span style="color:var(--gs-pink)">*</span></span>
+                  <input type="text" required="required" data-dni autocomplete="off" placeholder="12345678Z" onInput="{{ limpiarDniErr }}" style="width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:15px;color:var(--ink-800);padding:12px 14px;border:1.5px solid var(--border-default);border-radius:10px;background:#fff">
+                  <sc-if value="{{ dniErr }}" hint-placeholder-val="{{ false }}"><span style="display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--state-danger)">{{ dniErr }}</span></sc-if>
+                  <span style="display:block;margin-top:8px;font-style:italic;font-size:13px;color:var(--ink-500)">¿No tienes DNI ni NIE? Escríbenos a info@genyusschool.com</span>
                 </label>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
                   <label style="display:block">
@@ -559,7 +581,7 @@ i[data-lucide] svg,svg[data-lucide]{width:100%;height:100%}
 
             <!-- 3 - Consentimientos -->
             <div style="border-top:1px solid var(--border-subtle);padding-top:22px;margin-top:26px">
-              <div style="font-weight:700;font-size:15px;color:var(--color-primary-ink);margin-bottom:18px">3 · Datos del Padre, Madre o Tutor legal</div>
+              <div style="font-weight:700;font-size:15px;color:var(--color-primary-ink);margin-bottom:18px">3 · Consentimientos</div>
               <div style="display:flex;flex-direction:column;gap:16px">
                 <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
                   <input type="checkbox" required="required" style="width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--gs-blue)">
@@ -575,7 +597,7 @@ i[data-lucide] svg,svg[data-lucide]{width:100%;height:100%}
                 </label>
                 <label style="display:flex;gap:12px;align-items:flex-start;cursor:pointer">
                   <input type="checkbox" required="required" style="width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--gs-blue)">
-                  <span style="font-size:13.5px;line-height:1.55;color:var(--ink-700)"><strong style="color:var(--ink-900)">Privacidad:</strong> He leído y acepto la <a href="/politicasgenyus#privacidad" target="_blank" rel="noopener" style="text-decoration:underline">Política de Privacidad</a> y el tratamiento de mis datos y los del alumno por Genyus Minds, S.L. para gestionar la inscripción y el programa contratado. <span style="color:var(--gs-pink)">*</span></span>
+                  <span style="font-size:13.5px;line-height:1.55;color:var(--ink-700)"><strong style="color:var(--ink-900)">Privacidad:</strong> He leído y acepto la <a href="/politicasgenyus#privacidad" target="_blank" rel="noopener" style="text-decoration:underline">Política de Privacidad</a> y el tratamiento de mis datos y los del alumno por Genyus Minds, S.L. para gestionar la inscripción y el programa contratado, y para emitir las facturas, para lo que se usa mi DNI o NIE. <span style="color:var(--gs-pink)">*</span></span>
                 </label>
               </div>
             </div>
@@ -590,18 +612,13 @@ i[data-lucide] svg,svg[data-lucide]{width:100%;height:100%}
               </label>
             </div>
 
-            <sc-if value="{{ sentReservar }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;flex-direction:column;gap:12px;margin-top:22px">
-                <div style="display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-radius:14px;background:rgba(22,179,100,.08);border:1px solid rgba(22,179,100,.32)"><i data-lucide="check-circle-2" style="width:22px;height:22px;color:var(--state-success);flex:none;margin-top:1px"></i><div><div style="font-weight:700;color:#0f7a44;font-size:16px;margin-bottom:4px">¡Inscripción recibida!</div><div style="font-size:14.5px;line-height:1.5;color:var(--ink-700);text-wrap:pretty">{{ sentMsg }}</div></div></div>
-                <div style="padding:18px 20px;border-radius:14px;background:color-mix(in oklch, var(--gs-pink) 8%, white);border:1px solid color-mix(in oklch, var(--gs-pink) 30%, white)"><div style="font-weight:700;font-size:15px;color:var(--ink-900);margin-bottom:4px">¿Inscribes también a un hermano o hermana?</div><div style="font-size:14.5px;line-height:1.5;color:var(--ink-700);text-wrap:pretty">El segundo inscrito tiene un 10% de descuento. Haz la nueva inscripción con un email diferente.</div></div>
-              </div>
-            </sc-if>
+
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
             <div data-ts ref="{{ tsRef }}" style="min-height:65px"></div>
             <sc-if value="{{ errReservar }}" hint-placeholder-val="{{ false }}">
               <div style="border-radius:16px;padding:14px 18px;background:color-mix(in oklch, var(--state-danger) 12%, white);font-size:15px;font-weight:600;color:var(--ink-900);margin-top:16px">{{ errReservar }}</div>
             </sc-if>
-            <button type="submit" style="width:100%;border:0;border-radius:12px;background:var(--gs-blue);color:#fff;font-family:var(--font-body);font-weight:700;font-size:16px;padding:16px;cursor:pointer;box-shadow:var(--shadow-blue);margin-top:28px">Inscribir a mi hijo/a</button>
+            <button type="submit" style="width:100%;border:0;border-radius:12px;background:var(--gs-blue);color:#fff;font-family:var(--font-body);font-weight:700;font-size:16px;padding:16px;cursor:pointer;box-shadow:var(--shadow-blue);margin-top:28px">{{ btnReservar }}</button>
           </div>
         </form>
       </div>
@@ -713,7 +730,7 @@ i[data-lucide] svg,svg[data-lucide]{width:100%;height:100%}
           <sc-if value="{{ errInfo }}" hint-placeholder-val="{{ false }}">
             <div style="border-radius:16px;padding:14px 18px;background:color-mix(in oklch, var(--state-danger) 12%, white);font-size:15px;font-weight:600;color:var(--ink-900)">{{ errInfo }}</div>
           </sc-if>
-          <button type="submit" style="width:100%;border:0;border-radius:12px;background:var(--gs-blue);color:#fff;font-family:var(--font-body);font-weight:700;font-size:16px;padding:16px;cursor:pointer;box-shadow:var(--shadow-blue);margin-top:8px">Enviar</button>
+          <button type="submit" style="width:100%;border:0;border-radius:12px;background:var(--gs-blue);color:#fff;font-family:var(--font-body);font-weight:700;font-size:16px;padding:16px;cursor:pointer;box-shadow:var(--shadow-blue);margin-top:8px">{{ btnInfo }}</button>
         </form>
       </div>
     </div>
@@ -822,18 +839,41 @@ class Component extends DCLogic {
   toObj(rows) { const o = {}; rows.forEach(r => { o[r[0]] = r[1]; }); return o; }
   dispatch(form, rows, el, sentKey, errKey) {
     if (this.state['sending_' + form]) return;
-    this.setState({ ['sending_' + form]: true, [errKey]: null });
+    this.setState({ ['sending_' + form]: true, [sentKey]: false, [errKey]: null });
     GenyusForms.send(form, this.toObj(rows), el).then(r => {
-      if (r === 'ok') this.setState({ ['sending_' + form]: false, [sentKey]: true });
+      if (r === 'ok') {
+        const reserva = form === 'academy_reserva';
+        el.reset();
+        const vacio = reserva ? { cursoSel: null, horarioSel: null, horarioErr: false } : { infoProg: null, infoQue: null };
+        this.setState({ ...vacio, ['sending_' + form]: false, [sentKey]: true });
+        if (reserva) setTimeout(() => document.getElementById('reserva-form').scrollIntoView({ block: 'center', behavior: 'smooth' }), 80);
+      }
       else this.setState({ ['sending_' + form]: false, [errKey]: GenyusForms.msg(r) });
       GenyusForms.reset(el);
     });
+  }
+  // Devuelve { dni } en mayúsculas y sin espacios ni guiones, o { error }
+  revisarDni(texto) {
+    let d = String(texto || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (/^\d{7}[A-Z]$/.test(d)) d = "0" + d;
+    if (!/^(\d{8}|[XYZ]\d{7})[A-Z]$/.test(d)) return { error: "Escribe un DNI (8 números y una letra) o un NIE (X, Y o Z, 7 números y una letra)." };
+    const n = Number(d.slice(0, -1).replace("X", "0").replace("Y", "1").replace("Z", "2"));
+    if ("TRWAGMYFPDXBNJZSQVHLCKE"[n % 23] !== d.slice(-1)) return { error: "Revisa el DNI o NIE: la letra no corresponde con los números." };
+    return { dni: d };
   }
   submitReservar(e) {
     e.preventDefault();
     if (this.state.program === "academy" && !this.state.cursoSel) { this.setState({ errReservar: "Elige el curso escolar del alumno." }); return; }
     if (this.needsHorario() && !this.state.horarioSel) { this.setState({ horarioErr: true }); return; }
-    const rows = this.readForm(e.target);
+    const campoDni = e.target.querySelector("[data-dni]");
+    const { dni, error } = this.revisarDni(campoDni.value);
+    if (error) { this.setState({ dniErr: error }); campoDni.focus(); return; }
+    // El script y la hoja reciben el nombre completo en «Nombre y apellidos», como siempre
+    const partes = ["Nombre", "Primer apellido", "Segundo apellido"];
+    const leidos = this.readForm(e.target);
+    const nombre = partes.map((k) => leidos.find((f) => f[0] === k)[1]).filter((v) => v !== "—").join(" ").replace(/\s+/g, " ");
+    const rows = leidos.filter((f) => !partes.includes(f[0])).map((f) => f[0].startsWith("DNI / NIE") ? ["DNI / NIE", dni] : f);
+    rows.push(["Nombre y apellidos", nombre]);
     rows.push(["Curso escolar actual (26/27)", this.state.cursoSel || "—"]);
     rows.push(["Horario elegido", this.needsHorario() ? "Martes " + this.state.horarioSel : "—"]);
     const prog = this.state.program === "academy" ? "Genyus Academy" : this.state.program === "lab" ? "Genyus Lab" : "—";
@@ -932,9 +972,9 @@ class Component extends DCLogic {
       background: "#fff", cursor: "pointer", fontFamily: "var(--font-body)",
       transition: "border-color .18s ease, box-shadow .18s ease",
     };
-    const sel = (on, ring, color) => on ? { borderColor: color, boxShadow: "0 0 0 3px " + ring } : {};
+    const sel = (on, ring, color) => on ? { border: "1.5px solid " + color, boxShadow: "0 0 0 3px " + ring } : {};
     const chipBase = { padding: "11px 8px", textAlign: "center", border: "1.5px solid var(--border-default)", borderRadius: "10px", background: "#fff", cursor: "pointer", fontFamily: "var(--font-body)", fontSize: "14px", fontWeight: 600, color: "var(--ink-800)", transition: "all .15s ease" };
-    const chipOn = { borderColor: "var(--gs-blue)", background: "rgba(26,172,255,.10)", color: "var(--gs-blue)", boxShadow: "0 0 0 3px rgba(26,172,255,.15)" };
+    const chipOn = { border: "1.5px solid var(--gs-blue)", background: "rgba(26,172,255,.10)", color: "var(--gs-blue)", boxShadow: "0 0 0 3px rgba(26,172,255,.15)" };
     const mkChips = (arr, selected, key) => arr.map((label) => ({ label, onClick: () => this.setState({ [key]: label }), style: selected === label ? { ...chipBase, ...chipOn } : chipBase }));
     const tab = this.state.tab;
     const pillBase = { padding: "9px 20px", borderRadius: "999px", fontWeight: 700, fontSize: "14px", border: 0, cursor: "pointer", fontFamily: "var(--font-body)", transition: "all .18s ease" };
@@ -953,6 +993,12 @@ class Component extends DCLogic {
       sentReservar: this.state.sentReservar,
       sentInfo: this.state.sentInfo,
       errReservar: this.state.errReservar, errInfo: this.state.errInfo,
+      btnReservar: this.state.sending_academy_reserva ? "Enviando…" : "Inscribir a mi hijo/a",
+      btnInfo: this.state.sending_academy_info ? "Enviando…" : "Enviar",
+      dniErr: this.state.dniErr,
+      limpiarDniErr: () => { if (this.state.dniErr) this.setState({ dniErr: null }); },
+      formReservarStyle: { textAlign: "left", display: this.state.sentReservar ? "none" : "block" },
+      otraInscripcion: () => { this.setState({ sentReservar: false, program: null, phase: "idle" }); setTimeout(() => document.getElementById("inscripcion").scrollIntoView({ behavior: "smooth" }), 80); },
       sentMsg: this.state.program === "lab" ? "Te contactaremos muy pronto para confirmar los detalles." : "Te hemos enviado un email con el enlace de clase y los datos de acceso a la plataforma. Si no lo ves en unos minutos, revisa la carpeta de spam.",
       tsRef: this.tsRef || (this.tsRef = el => { const go = () => window.GenyusForms ? GenyusForms.widget(el) : setTimeout(go, 150); if (el) go(); }),
       submitReservar: (e) => this.submitReservar(e),

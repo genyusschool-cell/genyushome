@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/genyus-school-logo.png">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -150,6 +151,7 @@
           <sc-if value="{{ lecturaErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--state-danger);padding-left:32px">Esta casilla es obligatoria.</span></sc-if>
         </div>
 
+        <sc-if value="{{ showTutor }}" hint-placeholder-val="{{ true }}">
         <div data-screen-label="Novedades marketing" style="padding:24px;border-radius:18px;background:var(--ink-050);border:1px solid var(--ink-200);display:flex;flex-direction:column;gap:14px">
           <h3 style="margin:0;font-size:18px;color:var(--ink-900)">5. Novedades de Genyus (opcional)</h3>
           <p style="margin:0;font-size:15px;line-height:1.6;color:var(--ink-700);text-wrap:pretty">Genyus Minds, S.L. como responsable, y de forma independiente a las autorizaciones de imagen, me informará por correo de novedades educativas, actividades y programas de Genyus (como Genyus Academy). Es voluntario y puedo darme de baja en cualquier momento escribiendo a <a href="mailto:info@genyusschool.com">info@genyusschool.com</a>.</p>
@@ -158,6 +160,7 @@
             <button type="button" role="radio" sc-camel-on-click="{{ mkt.no }}" aria-checked="{{ mkt.isNo }}" style="font-family:var(--font-body);font-size:15px;font-weight:600;min-height:44px;padding:10px 20px;border-radius:999px;cursor:pointer;border:1.5px solid {{ mkt.nBorder }};background:{{ mkt.nBg }};color:{{ mkt.nFg }}">No</button>
           </div>
         </div>
+        </sc-if>
 
         <div style="display:flex;flex-direction:column;gap:14px">
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -266,7 +269,7 @@ class Component extends DCLogic {
       cursos: CURSOS, curso: s.v.curso || '', cursoErr,
       cursoBorder: cursoErr ? 'var(--state-danger)' : 'var(--ink-300)',
       onCurso: e => { const x = e.target.value; this.setState(st => ({ v: { ...st.v, curso: x } })); },
-      quienOpts: QUIEN.map(l => ({ label: l, on: s.quien === l, pick: () => this.setState({ quien: l }), ...chipStyle(s.quien === l) })),
+      quienOpts: QUIEN.map(l => ({ label: l, on: s.quien === l, pick: () => this.setState(l === QUIEN[1] ? { quien: l } : { quien: l, mkt: null }), ...chipStyle(s.quien === l) })),
       quienErr, showTutor: this.needsTutor(), auts, mkt,
       lectura: s.lectura, lecturaErr, toggleLectura: () => this.setState(st => ({ lectura: !st.lectura })),
       cbProps: { style: { alignItems: 'flex-start', lineHeight: 1.5 } },
@@ -297,7 +300,7 @@ class Component extends DCLogic {
       aut_uso_interno: s.auts.aut_uso_interno, aut_web_newsletter: s.auts.aut_web_newsletter, aut_redes: s.auts.aut_redes, aut_comercial: s.auts.aut_comercial,
       acepta_informacion: 'Sí', version_texto: 'Consentimiento imágenes familias · v2 · 27/10/2026',
       origen: location.href,
-      acepta_marketing: s.mkt === 'SÍ' ? 'SÍ' : 'NO',
+      acepta_marketing: this.needsTutor() && s.mkt === 'SÍ' ? 'SÍ' : 'NO',
       version_marketing: 'Novedades Genyus · v1 · 22/10/2026',
     };
     const r = await GenyusForms.send('consentimiento', data, null);

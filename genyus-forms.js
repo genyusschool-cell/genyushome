@@ -6,7 +6,7 @@
     academy_reserva: 'https://script.google.com/macros/s/AKfycbzQcUtja9x6QXsfozwIyw9eilQUitYOSzK5E4783co58na7s4QGqDBqbrzWRPg3lwx6Hg/exec',
     academy_info: 'https://script.google.com/macros/s/AKfycbwDfdliz-EDwJgsxSjruQUgedvz1inbKIhf2O03uU4jRSld3Eky8HjixBOwrLj7UvmT/exec',
     puntoyaparte: { legacy: 'https://script.google.com/macros/s/AKfycbz-gAOcw3eHukAQBTB1Kv0c1K8ug941p-tkkaELy8_0EO37fnBUfz5DVSq6Evd74Rp-/exec' },
-    consentimiento: { legacy: 'https://script.google.com/macros/s/AKfycbyK-lQeHjP_AihDtta5E87pg3PT4Bp8u5LaoZytj1pCcnw9J03UoBz36hGrl4jGHjaH/exec' }
+    consentimiento: 'https://script.google.com/macros/s/AKfycbyK-lQeHjP_AihDtta5E87pg3PT4Bp8u5LaoZytj1pCcnw9J03UoBz36hGrl4jGHjaH/exec'
   };
   var MIN_MS = 3000;
   var t0 = Date.now();
